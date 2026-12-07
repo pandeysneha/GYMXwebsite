@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - GYMX</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  *{box-sizing:border-box}
+  :root{ --orange:#FF6B00; --green:#1e7a3a; }
+  body{background:#000;color:#fff;overflow-x:hidden}
+  .text-orange{color:var(--orange)}
+  .btn-orange{background:var(--orange);color:#fff;border:none;border-radius:25px;padding:10px 22px;font-weight:bold;cursor:pointer}
+  .nav-link.active{color:var(--orange)!important}
+
+  .contact-card{background:#141414;border:1px solid #2a2a2a;border-radius:24px;padding:28px 22px;height:100%;text-align:center;transition:.3s}
+  .contact-card:hover{border-color:var(--orange);transform:translateY(-5px)}
+  .contact-icon{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+  .icon-orange{background:rgba(255,107,0,.15);border:1px solid var(--orange)}
+  .icon-green{background:rgba(30,122,58,.15);border:1px solid var(--green)}
+  .contact-btn{display:inline-block;width:100%;padding:12px;border-radius:25px;font-weight:800;text-decoration:none;margin-top:14px}
+  .btn-call{background:var(--orange);color:#fff}
+  .btn-wa{background:var(--green);color:#fff}
+  .btn-visit{background:#222;color:#fff;border:1px solid var(--orange)}
+
+  /* FAQ */
+  .faq-item.highlight{border:2px solid var(--orange) !important;background:#2a1200;box-shadow:0 0 25px rgba(255,107,0,.6)}
+  .faq-item{background:#141414;border:1px solid #2a2a2a;border-radius:18px;margin-bottom:14px;overflow:hidden}
+  .faq-item.active{border-color:var(--orange)}
+  .faq-q{width:100%;background:transparent;border:none;color:#fff;text-align:left;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:16px;cursor:pointer}
+  .faq-q span.arrow{color:var(--orange);font-size:20px;transition:.3s;flex-shrink:0}
+  .faq-item.active .faq-q span.arrow{transform:rotate(180deg)}
+
+  /* Slide Down Animation */
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .6s ease,padding .3s ease;padding:0 20px}
+  .faq-item.active .faq-a{max-height:600px;padding:0 20px 20px}
+  .faq-a p{color:#ccc;font-size:14px;line-height:1.6;margin:0}
+  .faq-a .map-box{border-radius:14px;overflow:hidden;margin-top:12px;border:1px solid #333}
+  .faq-a .map-box iframe{width:100%;height:250px;border:0;display:block}
+  .faq-a .mini-btn{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:25px;font-weight:700;font-size:13px;text-decoration:none}
+
+  .footer-link{color:#fff;text-decoration:none;display:block;margin-bottom:10px}
+  .footer-link:hover{color:var(--orange)}
+  .popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);justify-content:center;align-items:center;z-index:9999;padding:15px}
+  .popup.show{display:flex}
+  .box{background:#1a1a1a;width:100%;max-width:420px;border-radius:20px;padding:22px}
+  .join-option{display:flex;align-items:center;gap:14px;padding:18px;border-radius:14px;margin-top:12px;text-decoration:none;color:#fff}
+  .join-option.whatsapp{background:var(--green)}
+  .join-option.call{background:var(--orange)}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background:rgba(0,0,0,.6);backdrop-filter:blur(8px)">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fs-4" href="index.html" style="font-weight:900">GYM<span class="text-orange">X</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav gap-3 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li class="nav-item"><button class="btn-orange" onclick="openJoinPopup()">Join Now</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:130px 5% 40px">
+  <div class="container">
+    <div class="text-center">
+      <span style="background:#222;border:1px solid #FF6B00;color:#FF6B00;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px">✦ CONTACT ✦</span>
+      <h1 class="fw-bold mt-3" style="font-size:44px">Get In <span class="text-orange">Touch</span></h1>
+    </div>
+
+    <!-- 3 CARDS -->
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <div class="contact-card">
+          <div class="contact-icon icon-orange">📍</div>
+          <h5>Visit Us</h5>
+          <p class="opacity-75" style="font-size:14px">Come and see the gym, meet the trainers, take a free tour.</p>
+          <p style="font-size:14px"><b>GYMX Fitness Club</b><br><span class="opacity-75">Main Road, Your City<br>Open: 5 AM - 10 PM</span></p>
+          <button class="contact-btn btn-visit" onclick="goToAddress()" style="border:none;cursor:pointer">📍 Get Directions ↓</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card">
+          <div class="contact-icon icon-orange">📞</div>
+          <h5>Call Us</h5>
+          <p class="opacity-75" style="font-size:14px">Have a question about pricing or timings? Just call.</p>
+          <p style="font-size:18px;font-weight:800">+91 99999 99999</p>
+          <p class="opacity-75" style="font-size:13px">Mon - Sun, 5 AM - 10 PM</p>
+          <a class="contact-btn btn-call" href="tel:+919999999999">Call Now →</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="contact-card">
+          <div class="contact-icon icon-green">💬</div>
+          <h5>WhatsApp</h5>
+          <p class="opacity-75" style="font-size:14px">Fastest way. Chat with us for plans, offers and joining.</p>
+          <p style="font-size:14px"><b>Reply within 5 mins</b><br><span class="opacity-75">Plans, Offers, Free Trial</span></p>
+          <a class="contact-btn btn-wa" href="https://wa.me/919999999999?text=Hi%20GYMX,%20I%20have%20a%20question!" target="_blank">Chat Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ - One Click Message -->
+    <div class="mt-5" id="faq" style="max-width:800px;margin-left:auto;margin-right:auto">
+      <h2 class="text-center fw-bold">One Click <span class="text-orange">Answers</span></h2>
+      <p class="text-center opacity-75 mb-4" style="font-size:14px"></p>
+
+      <!-- 1.ADDRESS-->
+      <div class="faq-item" id="addressFaq">
+      <button class="faq-q" onclick="toggleFaq(this)">📍 Address Problem?  <span class="arrow">↓</span></button>
+        <div class="faq-a">
+          <p><b>Click below to open Google Maps and navigate directly to GYMX.</p>
+          <div class="map-box">
+            <!-- Replace src with your real Google Maps embed link -->
+            <iframe src="https://www.google.com/maps?q=Your%20Gym%20Location&output=embed" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <a class="mini-btn" style="background:var(--orange);color:#fff" href="https://www.google.com/maps/search/?api=1&query=GYMX+Fitness+Club" target="_blank">Open in Google Maps →</a>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">💰 What are the membership prices? <span class="arrow">↓</span></button>
+        <div class="faq-a">
+          <p><b>Group:</b> ₹799 / person / month<br><b>Couple:</b> ₹1,499 / couple / month<br><b>Annual:</b> ₹8,999 / year (2 Months FREE)<br></p>
+          <a class="mini-btn" style="background:#222;color:#fff;border:1px solid var(--orange)" href="membership.html">View All Plans →</a>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">🕐 What are the gym timings? <span class="arrow">↓</span></button>
+        <div class="faq-a">
+          <p><b>Monday to Sunday:</b> 5:00 AM - 10:00 PM<br><b>Morning Batch:</b> 5 AM - 11 AM<br><b>Evening Batch:</b> 4 PM - 10 PM</p>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">🎁 How to get a Free Trial? <span class="arrow">↓</span></button>
+        <div class="faq-a">
+          <p>Your first trial class is FREE. Just visit us or message on WhatsApp with <b>"Free Trial"</b> and we will book your slot.</p>
+          <a class="mini-btn" style="background:var(--green);color:#fff" href="https://wa.me/919999999999?text=Hi%20GYMX,%20I%20want%20a%20Free%20Trial!" target="_blank">Book Free Trial on WhatsApp →</a>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">👫 Can I join with a friend? <span class="arrow">↓</span></button>
+        <div class="faq-a">
+          <p>Yes!</p>
+          <a class="mini-btn" style="background:var(--orange);color:#fff" href="membership.html">See Our Plans →</a>
+        </div>
+      </div>
+</section>
+
+<footer style="background:#0d0d0d;padding:60px 5% 30px;border-top:1px solid #222">
+  <div class="container"><div class="row g-4">
+    <div class="col-md-4"><h3 style="font-weight:900">GYM<span class="text-orange">X</span></h3><p class="opacity-75 mt-2" style="font-size:14px">Where strength meets discipline.</p></div>
+    <div class="col-md-4"><h5 class="text-orange mb-3">Quick Links</h5><div class="d-flex flex-column"><a class="footer-link" href="index.html">Home</a><a class="footer-link" href="about.html">About Us</a><a class="footer-link" href="service.html">Our Services</a><a class="footer-link" href="membership.html">Membership</a><a class="footer-link" href="contact.html">Contact Us</a></div></div>
+    <div class="col-md-4"><h5 class="text-orange mb-3">Contact</h5><p class="opacity-75" style="font-size:14px">📞 +91 99999 99999<br>📧 info@gymx.com</p><button class="btn-orange mt-2" onclick="openJoinPopup()">Join Now</button></div>
+  </div><hr style="border-color:#222"><p class="text-center opacity-50" style="font-size:13px">© 2026 GYMX. All Rights Reserved. Designed by Sneha Pandey</p></div>
+</footer>
+
+<div class="popup" id="joinPopup"><div class="box"><span style="float:right;cursor:pointer;font-size:22px" onclick="closeJoinPopup()">✕</span><h3 class="text-orange">Join GYMX</h3><a class="join-option whatsapp" href="https://wa.me/919999999999?text=Hi%20GYMX,%20I%20want%20to%20Join!" target="_blank"><b>💬 Chat on WhatsApp</b></a><a class="join-option call" href="tel:+919999999999"><b>📞 Call Us Now</b></a></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('active');
+  // Close all others, open clicked one - One click message style
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+  if(!isOpen) item.classList.add('active');
+}
+function openJoinPopup(){document.getElementById('joinPopup').classList.add('show')}
+function closeJoinPopup(){document.getElementById('joinPopup').classList.remove('show')}
+document.getElementById('joinPopup').addEventListener('click',function(e){if(e.target===this)closeJoinPopup();});
+function goToAddress(){
+  // Close all FAQs first
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active','highlight'));
+
+  // Open Address FAQ
+  const addressBox = document.getElementById('addressFaq');
+  addressBox.classList.add('active','highlight');
+
+  // Scroll to it - in middle of screen
+  addressBox.scrollIntoView({behavior:'smooth', block:'center'});
+
+  // Remove orange highlight after 3 seconds
+  setTimeout(() => {
+    addressBox.classList.remove('highlight');
+  }, 3000);
+}
+</script>
+</body>
+</html>

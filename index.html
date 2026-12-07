@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYMX - Home</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root{ --orange:#FF6B00; --green:#1e7a3a; }
+  body{background:#000;color:#fff;overflow-x:hidden}
+  .text-orange{color:var(--orange)}
+  .btn-orange{background:var(--orange);color:#fff;border:none;border-radius:25px;padding:10px 22px;font-weight:bold}
+  .btn-orange:hover{background:#e65c00;color:#fff}
+  .nav-link.active{color:var(--orange)!important}
+  .cover{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 5% 40px;overflow:hidden}
+  .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .dark{position:absolute;inset:0;background:rgba(0,0,0,.58);z-index:1}
+  .content{position:relative;z-index:2;width:100%}
+  @keyframes slideLeft{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+  .slide-left{animation:slideLeft 1.2s ease forwards;opacity:0}
+  .big-title{font-size:clamp(50px,8vw,95px);line-height:.9;color:var(--orange);text-shadow:0 0 20px #ff6b00;font-weight:900}
+  .form-box{background:#fff;border-radius:16px;display:flex;padding:10px;max-width:650px;gap:10px}
+  .form-box input{flex:1;border:none;outline:none;font-size:18px;padding:12px}
+  .form-box button{background:var(--orange);color:#fff;border:none;padding:15px 25px;border-radius:12px;font-size:18px;font-weight:bold;white-space:nowrap}
+  .form-box button:disabled{background:#999!important;cursor:not-allowed;opacity:.7}
+  #bookedMsg{display:none;background:var(--green);padding:13px 18px;border-radius:12px;margin-top:12px;max-width:650px;font-weight:bold}
+  .footer-link{color:#fff;text-decoration:none;display:block;margin-bottom:10px}
+  .footer-link:hover{color:var(--orange)}
+  .popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);justify-content:center;align-items:center;z-index:1050;padding:15px}
+  .popup.show{display:flex}
+  .box{background:#1a1a1a;width:100%;max-width:420px;border-radius:20px;padding:22px;position:relative}
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+  .cal-head button{background:#333;color:#fff;border:none;padding:8px 14px;border-radius:8px}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:14px}
+  .days b{padding:10px;border-radius:8px;cursor:pointer;background:#2a2a2a}
+  .days b.active{background:var(--orange)}
+  .days b.disabled{opacity:.25;pointer-events:none}
+  .times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+  .times button{background:#2a2a2a;color:#fff;border:none;padding:12px;border-radius:10px}
+  .times button.active{background:var(--orange)}
+  .join-option{display:flex;align-items:center;gap:14px;padding:18px;border-radius:14px;margin-top:12px;text-decoration:none;color:#fff}
+  .join-option .icon img{width:34px;height:34px;object-fit:contain}
+  .join-option.whatsapp{background:var(--green)}
+  .join-option.call{background:var(--orange)}
+  @media(max-width:600px){.form-box{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background:rgba(0,0,0,.6);backdrop-filter:blur(8px)">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fs-4" href="index.html" style="font-weight:900">GYM<span class="text-orange">X</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav gap-3 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><button class="btn-orange" onclick="openJoinPopup()">Join Now</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="cover">
+  <video class="bg-video" autoplay muted loop playsinline><source src="video1.mp4" type="video/mp4"></video>
+  <div class="dark"></div>
+  <div class="content">
+    <div class="slide-left"><h1 class="big-title">GYM<span class="text-white">X</span></h1></div>
+    <p class="mt-3 slide-left" style="max-width:620px;font-size:17px;line-height:1.7;opacity:.92;animation-delay:.3s">Welcome to <b class="text-orange">GYMX</b> — where strength meets discipline. We help you build muscle, burn fat and transform your lifestyle with expert trainers, modern equipment and a motivating community.</p>
+    <div class="form-box slide-left mt-4" style="animation-delay:.5s">
+      <input id="userName" type="text" placeholder="Enter Name" oninput="checkName()">
+      <button id="trialBtn" onclick="openPopup()" disabled>Start Free Trial</button>
+    </div>
+    <p id="hello"></p>
+    <p id="nameError" style="display:none;color:#ff6b6b;font-size:14px;margin-top:8px">⚠️ Pehle apna naam likho, phir Start Free Trial dabao</p>
+    <div id="bookedMsg"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0d0d0d;padding:60px 5% 30px;border-top:1px solid #222">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h3 style="font-weight:900">GYM<span class="text-orange">X</span></h3>
+        <p class="opacity-75 mt-2" style="font-size:14px;line-height:1.7">Where strength meets discipline. Build muscle, burn fat and transform your lifestyle with expert trainers and modern equipment.</p>
+      </div>
+      <div class="col-md-4">
+        <h5 class="text-orange mb-3">Quick Links</h5>
+        <div class="d-flex flex-column justify-content-start">
+          <a class="footer-link" href="index.html"><i class="fa fa-angle-right me-2"></i>Home</a>
+          <a class="footer-link" href="about.html"><i class="fa fa-angle-right me-2"></i>About Us</a>
+          <a class="footer-link" href="service.html"><i class="fa fa-angle-right me-2"></i>Our Services</a>
+          <a class="footer-link" href="membership.html"><i class="fa fa-angle-right me-2"></i>Membership</a>
+          <a class="footer-link" href="contact.html"><i class="fa fa-angle-right me-2"></i>Contact Us</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <h5 class="text-orange mb-3">Contact</h5>
+        <p class="opacity-75" style="font-size:14px">📞 +91 99999 99999<br>📧 info@gymx.com<br>📍 GYMX Gym, India</p>
+        <button class="btn-orange mt-2" onclick="openJoinPopup()">Join Now</button>
+      </div>
+    </div>
+    <hr style="border-color:#222">
+    <p class="text-center opacity-50" style="font-size:13px">© 2026 GYMX. All Rights Reserved. Designed by Sneha Pandey</p>
+  </div>
+</footer>
+
+<div class="popup" id="popup">
+  <div class="box">
+    <span style="float:right;cursor:pointer;font-size:22px" onclick="closePopup()">✕</span>
+    <h3 class="text-orange">📅 Book Your Free Trial</h3>
+    <p id="showName" style="font-size:14px;opacity:.8"></p>
+    <div class="cal-head"><button onclick="changeMonth(-1)">←</button><b id="monthLabel">December 2026</b><button onclick="changeMonth(1)">→</button></div>
+    <div class="days" id="calendar"></div>
+    <p class="mt-3">Select Time Slot</p>
+    <div class="times" id="times"></div>
+  </div>
+</div>
+<div class="popup" id="joinPopup">
+  <div class="box">
+    <span style="float:right;cursor:pointer;font-size:22px" onclick="closeJoinPopup()">✕</span>
+    <h3 class="text-orange">Join GYMX</h3>
+    <a class="join-option whatsapp" href="https://wa.me/919999999999?text=Hi%20GYMX,%20I%20want%20to%20Join!" target="_blank"><span class="icon"><img src="wa-whatsapp-icon.svg" alt="WhatsApp"></span><span><b>Chat on WhatsApp</b></span></a>
+    <a class="join-option call" href="tel:+919999999999"><span class="icon">📞</span><span><b>Call Us Now</b></span></a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function checkName(){ const n=document.getElementById('userName').value.trim(); document.getElementById('trialBtn').disabled=n.length===0; document.getElementById('nameError').style.display='none'; }
+  const MIN=new Date(2026,11,5), MAX=new Date(2027,11,31);
+  let current=new Date(2026,11,1), selectedDate=null, selectedTime=null;
+  const times=["6 AM","7 AM","9 AM","5 PM","7 PM","8 PM"];
+  const timesDiv=document.getElementById('times');
+  times.forEach(t=>{ const b=document.createElement('button'); b.textContent=t; b.onclick=()=>{ document.querySelectorAll('.times button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); selectedTime=t; checkBooked(); }; timesDiv.appendChild(b); });
+  function renderCalendar(){ const y=current.getFullYear(), m=current.getMonth(); document.getElementById('monthLabel').textContent=current.toLocaleString('en',{month:'long',year:'numeric'}); const cal=document.getElementById('calendar'); cal.innerHTML=''; const daysInMonth=new Date(y,m+1,0).getDate(); for(let d=1; d<=daysInMonth; d++){ const date=new Date(y,m,d); const el=document.createElement('b'); el.textContent=d; if(date<MIN||date>MAX) el.classList.add('disabled'); if(selectedDate&&date.getTime()===selectedDate.getTime()) el.classList.add('active'); el.onclick=()=>{ selectedDate=date; renderCalendar(); checkBooked(); }; cal.appendChild(el); } }
+  function changeMonth(n){ current.setMonth(current.getMonth()+n); if(current<new Date(2026,11,1)) current=new Date(2026,11,1); if(current>new Date(2027,11,1)) current=new Date(2027,11,1); renderCalendar(); }
+  function checkBooked(){ if(selectedDate&&selectedTime){ const msgText=`✅ Your Training Session is Booked! - ${selectedDate.toDateString()} at ${selectedTime}`; setTimeout(()=>{ closePopup(); document.getElementById('hello').textContent=''; const msg=document.getElementById('bookedMsg'); msg.style.display='block'; msg.textContent=msgText; },800); } }
+  function openPopup(){ const name=document.getElementById('userName').value.trim(); if(!name){ document.getElementById('nameError').style.display='block'; return; } document.getElementById('bookedMsg').style.display='none'; document.getElementById('hello').textContent=`Hi ${name} 👋 Choose your date & time`; document.getElementById('showName').textContent=`Booking for: ${name}`; document.getElementById('popup').classList.add('show'); renderCalendar(); }
+  function closePopup(){ document.getElementById('popup').classList.remove('show'); }
+  function openJoinPopup(){ document.getElementById('joinPopup').classList.add('show'); }
+  function closeJoinPopup(){ document.getElementById('joinPopup').classList.remove('show'); }
+  renderCalendar();
+</script>
+</body>
+</html>

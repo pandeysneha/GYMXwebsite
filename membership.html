@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership - GYMX</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  *{box-sizing:border-box}
+  :root{ --orange:#FF6B00; --green:#1e7a3a; }
+  body{background:#000;color:#fff;overflow-x:hidden}
+  .text-orange{color:var(--orange)}
+  .btn-orange{background:var(--orange);color:#fff;border:none;border-radius:25px;padding:10px 22px;font-weight:bold;cursor:pointer}
+  .nav-link.active{color:var(--orange)!important}
+
+  /* NEW - Cards */
+  .reveal-left{opacity:0;transform:translateX(-100px);transition:transform .8s ease,opacity .8s ease}
+  .reveal-left.visible{opacity:1;transform:translateX(0)}
+  /* Stagger - one by one */
+  .reveal-left.d1{transition-delay:.1s}
+  .reveal-left.d2{transition-delay:.35s}
+  .reveal-left.d3{transition-delay:.6s}
+  .reveal-left.d4{transition-delay:.85s}
+
+  .plan-card{background:#141414;border:1px solid #2a2a2a;border-radius:24px;padding:28px 22px;height:100%;position:relative;overflow:hidden;transition:.3s}
+  .plan-card.popular{border:2px solid var(--orange);background:linear-gradient(160deg,#1a0a00,#141414)}
+  .popular-tag{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 14px;border-radius:0 0 14px 14px;white-space:nowrap}
+  .plan-icon{font-size:38px;margin-bottom:8px}
+  .plan-price{font-size:40px;font-weight:900;line-height:1}
+  .plan-price span{font-size:14px;color:#bbb;font-weight:400}
+
+  .click-btn{background:#222;border:1px dashed var(--orange);color:#fff;width:100%;padding:13px;border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;margin-top:16px;transition:.3s}
+  .click-btn:hover{background:var(--orange)}
+  .click-btn.hide{display:none}
+
+  .desc-box{display:none;margin-top:18px;border-top:1px solid #333;padding-top:16px}
+  .desc-box.show{display:block}
+  .desc-line{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#ddd;margin-bottom:11px;opacity:0;transform:translateX(-100%)}
+  .desc-box.show .desc-line{animation:slideFromLeft .6s ease forwards}
+  .desc-box.show .desc-line:nth-child(1){animation-delay:.05s}
+  .desc-box.show .desc-line:nth-child(2){animation-delay:.25s}
+  .desc-box.show .desc-line:nth-child(3){animation-delay:.45s}
+  .desc-box.show .desc-line:nth-child(4){animation-delay:.65s}
+  .desc-box.show .desc-line:nth-child(5){animation-delay:.85s}
+  .desc-box.show .desc-line:nth-child(6){animation-delay:1.05s}
+  @keyframes slideFromLeft{from{opacity:0;transform:translateX(-100%)}to{opacity:1;transform:translateX(0)}}
+  .desc-line b{color:var(--orange);flex-shrink:0}
+  .join-btn{background:var(--orange);color:#fff;border:none;width:100%;padding:12px;border-radius:25px;font-weight:800;margin-top:14px;display:none}
+  .join-btn.show{display:block}
+
+  .referral-box{background:linear-gradient(135deg,#1e7a3a,#0d3d1a);border:2px dashed #fff;border-radius:24px;padding:30px 22px;text-align:center;position:relative;overflow:hidden}
+  .referral-box .click-btn{background:rgba(255,255,255,.15);border:1px dashed #fff}
+  .referral-box .click-btn:hover{background:#fff;color:#000}
+  .referral-box .desc-line b{color:#fff}
+  .referral-box .desc-box{border-top-color:rgba(255,255,255,.3)}
+
+  .footer-link{color:#fff;text-decoration:none;display:block;margin-bottom:10px}
+  .footer-link:hover{color:var(--orange)}
+  .popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);justify-content:center;align-items:center;z-index:9999;padding:15px}
+  .popup.show{display:flex}
+  .box{background:#1a1a1a;width:100%;max-width:420px;border-radius:20px;padding:22px}
+  .join-option{display:flex;align-items:center;gap:14px;padding:18px;border-radius:14px;margin-top:12px;text-decoration:none;color:#fff}
+  .join-option.whatsapp{background:var(--green)}
+  .join-option.call{background:var(--orange)}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background:rgba(0,0,0,.6);backdrop-filter:blur(8px)">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fs-4" href="index.html" style="font-weight:900">GYM<span class="text-orange">X</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav gap-3 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link active" href="membership.html">Membership</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><button class="btn-orange" onclick="openJoinPopup()">Join Now</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:130px 5% 40px">
+  <div class="container">
+    <div class="text-center">
+      <span style="background:#222;border:1px solid #FF6B00;color:#FF6B00;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px">✦ CHOOSE YOUR PLAN ✦</span>
+      <h1 class="fw-bold mt-3" style="font-size:44px">Membership <span class="text-orange">Plans</span></h1>
+      <p class="opacity-75">Click to see what you get in each plan!</p>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <!-- 1. GROUP -->
+      <div class="col-md-6 col-lg-4 reveal-left d1">
+        <div class="plan-card">
+          <div class="plan-icon">👯‍♂️</div>
+          <h5>Group Membership</h5>
+          <div class="plan-price mt-2">₹799<span> /person /month</span></div>
+          <p class="opacity-75 mt-2" style="font-size:14px">Join with 2+ friends and train together for less.</p>
+          <button class="click-btn" onclick="showDesc(this)">To see what you get<br><span class="text-orange">Click here ↓</span></button>
+          <div class="desc-box">
+            <div class="desc-line"><b>✓</b><span>Minimum 2+ Friends - Group Join</span></div>
+            <div class="desc-line"><b>✓</b><span>Only ₹799 Per Person (Instead of ₹999)</span></div>
+            <div class="desc-line"><b>✓</b><span>Full Gym + Cardio Access</span></div>
+            <div class="desc-line"><b>✓</b><span>Group Workout Sessions</span></div>
+            <div class="desc-line"><b>✓</b><span>1 Free Diet Plan Per Person</span></div>
+            <div class="desc-line"><b>✓</b><span>Train Together, Stay Motivated</span></div>
+          </div>
+          <button class="join-btn" onclick="openJoinPopup()">Join Group →</button>
+        </div>
+      </div>
+
+      <!-- 2. COUPLE -->
+      <div class="col-md-6 col-lg-4 reveal-left d2">
+        <div class="plan-card popular">
+          <span class="popular-tag">❤️ MOST LOVED ❤️</span>
+          <div class="plan-icon mt-3">💑</div>
+          <h5>Couple Membership</h5>
+          <div class="plan-price mt-2">₹1,499<span> /couple /month</span></div>
+          <p class="opacity-75 mt-2" style="font-size:14px">2 people, 1 plan. Get fit together, stay strong together.</p>
+          <button class="click-btn" onclick="showDesc(this)">To see what you get<br><span class="text-orange">Click here ↓</span></button>
+          <div class="desc-box">
+            <div class="desc-line"><b>✓</b><span>2 Members in 1 Plan - Only ₹1,499</span></div>
+            <div class="desc-line"><b>✓</b><span>Full Gym + Cardio Access (For Both)</span></div>
+            <div class="desc-line"><b>✓</b><span>Couple Workout Plan</span></div>
+            <div class="desc-line"><b>✓</b><span>2 Diet Plans - Separate for Each</span></div>
+            <div class="desc-line"><b>✓</b><span>1 Personal Training Session Free</span></div>
+            <div class="desc-line"><b>✓</b><span>Save ₹499 Every Month</span></div>
+          </div>
+          <button class="join-btn" onclick="openJoinPopup()">Join As Couple →</button>
+        </div>
+      </div>
+
+      <!-- 3. ANNUAL -->
+      <div class="col-md-6 col-lg-4 reveal-left d3">
+        <div class="plan-card">
+          <div class="plan-icon">🏆</div>
+          <h5>Annual Membership</h5>
+          <div class="plan-price mt-2">₹8,999<span> /year</span></div>
+          <p class="opacity-75 mt-2" style="font-size:14px">Full year commitment. Get 2 Months Free!</p>
+          <button class="click-btn" onclick="showDesc(this)">To see what you get<br><span class="text-orange">Click here ↓</span></button>
+          <div class="desc-box">
+            <div class="desc-line"><b>✓</b><span>12 Months Access - Pay for 10 Only</span></div>
+            <div class="desc-line"><b>✓</b><span>Personal Trainer (Full Time)</span></div>
+            <div class="desc-line"><b>✓</b><span>Custom Nutrition Guidance</span></div>
+            <div class="desc-line"><b>✓</b><span>All Group Classes Free</span></div>
+            <div class="desc-line"><b>✓</b><span>GYMX T-Shirt + Shaker Free</span></div>
+            <div class="desc-line"><b>✓</b><span>2 Months FREE - Save ₹1,998</span></div>
+          </div>
+          <button class="join-btn" onclick="openJoinPopup()">Join Yearly →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. REFERRAL -->
+    <div class="referral-box mt-4 reveal-left d4">
+      <div style="font-size:40px">🎁</div>
+      <h2 class="fw-bold mt-2">Referral Offer</h2>
+      <h4 style="font-size:20px">Bring a Friend, Get <span style="color:#FFD700">1 Month FREE</span></h4>
+      <button class="click-btn" style="max-width:400px;margin:10px auto 0" onclick="showDesc(this)">To see Referral Benefits<br><span style="color:#FFD700">Click here ↓</span></button>
+      <div class="desc-box" style="max-width:500px;margin:18px auto 0;text-align:left">
+        <div class="desc-line"><b>✓</b><span>For You - 1 Month Membership FREE</span></div>
+        <div class="desc-line"><b>✓</b><span>For Your Friend - 50% OFF First Month</span></div>
+        <div class="desc-line"><b>✓</b><span>Unlimited Referrals - More Friends, More Free Months</span></div>
+        <div class="desc-line"><b>✓</b><span>Referral Code Sent on WhatsApp</span></div>
+      </div>
+      <button class="join-btn" style="max-width:400px;margin:14px auto 0;background:#fff;color:#000" onclick="openJoinPopup()">Get My Referral Code →</button>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#0d0d0d;padding:60px 5% 30px;border-top:1px solid #222">
+  <div class="container"><div class="row g-4">
+    <div class="col-md-4"><h3 style="font-weight:900">GYM<span class="text-orange">X</span></h3><p class="opacity-75 mt-2" style="font-size:14px">Where strength meets discipline.</p></div>
+    <div class="col-md-4"><h5 class="text-orange mb-3">Quick Links</h5><div class="d-flex flex-column"><a class="footer-link" href="index.html">Home</a><a class="footer-link" href="about.html">About Us</a><a class="footer-link" href="service.html">Our Services</a><a class="footer-link" href="membership.html">Membership</a><a class="footer-link" href="contact.html">Contact Us</a></div></div>
+    <div class="col-md-4"><h5 class="text-orange mb-3">Contact</h5><p class="opacity-75" style="font-size:14px">📞 +91 99999 99999<br>📧 info@gymx.com</p><button class="btn-orange mt-2" onclick="openJoinPopup()">Join Now</button></div>
+  </div><hr style="border-color:#222"><p class="text-center opacity-50" style="font-size:13px">© 2026 GYMX. All Rights Reserved. Designed by Sneha Pandey</p></div>
+</footer>
+
+<div class="popup" id="joinPopup"><div class="box"><span style="float:right;cursor:pointer;font-size:22px" onclick="closeJoinPopup()">✕</span><h3 class="text-orange">Join GYMX</h3><a class="join-option whatsapp" href="https://wa.me/919999999999?text=Hi%20GYMX,%20I%20want%20to%20Join!" target="_blank"><b>💬 Chat on WhatsApp</b></a><a class="join-option call" href="tel:+919999999999"><b>📞 Call Us Now</b></a></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showDesc(btn){
+  btn.classList.add('hide');
+  const parent = btn.closest('.plan-card') || btn.closest('.referral-box');
+  const desc = parent.querySelector('.desc-box');
+  const join = parent.querySelector('.join-btn');
+  desc.classList.remove('show'); void desc.offsetWidth; desc.classList.add('show');
+  join.classList.add('show');
+}
+function openJoinPopup(){document.getElementById('joinPopup').classList.add('show')}
+function closeJoinPopup(){document.getElementById('joinPopup').classList.remove('show')}
+document.getElementById('joinPopup').addEventListener('click',function(e){if(e.target===this)closeJoinPopup();});
+
+// NEW - Cards slide in from LEFT on page load
+window.addEventListener('load', () => {
+  document.querySelectorAll('.reveal-left').forEach(el => el.classList.add('visible'));
+});
+// Fallback - if load is slow, show anyway after 1.5s
+setTimeout(() => {
+  document.querySelectorAll('.reveal-left').forEach(el => el.classList.add('visible'));
+}, 1500);
+</script>
+</body>
+</html>

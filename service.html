@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services - GYMX</title>
+<meta name="description" content="GYMX Services - Personal Training, Strength Training, HIIT, Cardio, Group Fitness Classes & Nutrition Guidance. Join GYMX today.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  body{background:#000;color:#fff;overflow-x:hidden}
+  .text-orange{color:#FF6B00}
+  .btn-orange{background:#FF6B00;color:#fff;border:none;border-radius:25px;padding:10px 22px;font-weight:bold}
+  .nav-link.active{color:#FF6B00!important}
+  .flip-box{perspective:1200px;height:340px;opacity:0;transform:translateY(60px);transition:opacity .7s ease, transform .7s ease;cursor:pointer}
+  .flip-box.visible{opacity:1;transform:translateY(0)}
+  .flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.2,.2,1)}
+  .flip-box:hover .flip-inner, .flip-box.flipped .flip-inner{transform:rotateY(180deg)}
+  .flip-front, .flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;overflow:hidden;border:1px solid #2a2a2a}
+  .flip-front img{width:100%;height:100%;object-fit:cover}
+  .flip-front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.2) 55%, rgba(0,0,0,.1) 100%)}
+  .front-content{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:20px}
+  .front-tag{display:inline-block;background:#FF6B00;color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:20px;margin-bottom:10px}
+  .front-content h3{font-weight:900;font-size:26px;margin:0;line-height:1.1}
+  .front-content p{font-size:13px;color:#ddd;margin:8px 0 0}
+  .hover-hint{margin-top:14px;font-size:12px;color:#FF6B00;font-weight:800;letter-spacing:1px;text-align:center;animation:blink 1.5s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+  .flip-back{transform:rotateY(180deg);background:linear-gradient(160deg, #1a0a00 0%, #1a1a1a 50%, #000 100%);border:1px solid #FF6B00;box-shadow:0 0 30px rgba(255,107,0,.35);padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+  .flip-back .big-icon{font-size:44px;margin-bottom:10px}
+  .flip-back h4{font-weight:900;font-size:22px}
+  .flip-back p{font-size:14px;color:#bbb;line-height:1.6;margin:10px 0 18px}
+  .price{font-size:13px;color:#FF6B00;font-weight:800;letter-spacing:1px;margin-bottom:14px}
+  .back-btn{background:#FF6B00;color:#fff;border:none;border-radius:25px;padding:11px;font-weight:800;width:100%}
+  .back-btn:hover{background:#fff;color:#000}
+  .footer-link{color:#fff;text-decoration:none;display:block;margin-bottom:10px}
+  .footer-link:hover{color:#FF6B00}
+  .popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);justify-content:center;align-items:center;z-index:9999;padding:15px}
+  .popup.show{display:flex}
+  .box{background:#1a1a1a;width:100%;max-width:420px;border-radius:20px;padding:22px}
+  .join-option{display:flex;align-items:center;gap:14px;padding:18px;border-radius:14px;margin-top:12px;text-decoration:none;color:#fff}
+  .join-option.whatsapp{background:#1e7a3a}
+  .join-option.call{background:#FF6B00}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background:rgba(0,0,0,.6)">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fs-4" href="index.html" style="font-weight:900">GYM<span class="text-orange">X</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <ul class="navbar-nav gap-3 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="service.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="membership.html">Membership</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><button class="btn-orange" type="button" onclick="openJoinPopup()">Join Now</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section style="padding:130px 5% 60px">
+  <div class="container">
+    <div class="text-center">
+      <span style="background:#222;border:1px solid #FF6B00;color:#FF6B00;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px">✦ CHOOSE YOUR POWER ✦</span>
+      <h1 class="fw-bold mt-3" style="font-size:44px">Our <span class="text-orange">Services</span></h1>
+    </div>
+    <div class="row g-4 mt-4">
+
+      <!-- 1 PERSONAL TRAINING -->
+      <div class="col-md-6 col-lg-4"><div class="flip-box"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="personaltrainer.jpg" alt="Personal Training">
+          <div class="front-content"><span class="front-tag">01 • 1-TO-1</span><h3>Personal<br>Training</h3><p>Your trainer, your plan, your result.</p><div class="hover-hint">TAP CARD TO SEE DETAILS ↓</div></div>
+        </div>
+        <div class="flip-back">
+          <div class="big-icon">💪</div><h4>Personal Training</h4>
+          <p>1-to-1 coaching, correct form, weekly progress check & a diet plan made only for your body.</p>
+          <div class="price">★ BEST FOR BEGINNERS ★</div>
+          <button class="back-btn" type="button" onclick="event.stopPropagation();openJoinPopup()">Join Now →</button>
+        </div>
+      </div></div></div>
+
+      <!-- 2 STRENGTH TRAINING  -->
+      <div class="col-md-6 col-lg-4"><div class="flip-box"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=80" alt="Strength Training">
+          <div class="front-content"><span class="front-tag">02 • MUSCLE</span><h3>Strength<br>Training</h3><p>Lift heavy, get stronger, look powerful.</p><div class="hover-hint">TAP CARD TO SEE DETAILS ↓</div></div>
+        </div>
+        <div class="flip-back">
+          <div class="big-icon">🏋️</div><h4>Strength Training</h4>
+          <p>Guided weight training with proper technique. Build muscle safely, increase power & confidence.</p>
+          <div class="price">★ BUILD MUSCLE ★</div>
+          <button class="back-btn" type="button" onclick="event.stopPropagation();openJoinPopup()">Join Now →</button>
+        </div>
+      </div></div></div>
+
+      <!-- 3 HIIT TRAINING -->
+      <div class="col-md-6 col-lg-4"><div class="flip-box"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="HIITTraining.jpeg" alt="HIIT Training">
+          <div class="front-content"><span class="front-tag">03 • FAT BURN</span><h3>HIIT<br>Training</h3><p>30 min = 2 hours of workout.</p><div class="hover-hint">TAP CARD TO SEE DETAILS ↓</div></div>
+        </div>
+        <div class="flip-back">
+          <div class="big-icon">🔥</div><h4>HIIT Training</h4>
+          <p>High-intensity short workouts that burn max calories in min time. Best for fast fat loss & stamina.</p>
+          <div class="price">★ BURN FAT FAST ★</div>
+          <button class="back-btn" type="button" onclick="event.stopPropagation();openJoinPopup()">Join Now →</button>
+        </div>
+      </div></div></div>
+
+      <!-- 4 CARDIO TRAINING -->
+      <div class="col-md-6 col-lg-4"><div class="flip-box"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=800&q=80" alt="Cardio Training">
+          <div class="front-content"><span class="front-tag">04 • STAMINA</span><h3>Cardio<br>Training</h3><p>Strong heart, more energy, better life.</p><div class="hover-hint">TAP CARD TO SEE DETAILS ↓</div></div>
+        </div>
+        <div class="flip-back">
+          <div class="big-icon">❤️</div><h4>Cardio Training</h4>
+          <p>Treadmill, cycling & guided cardio to improve heart health, stamina and daily energy.</p>
+          <div class="price">★ HEART HEALTH ★</div>
+          <button class="back-btn" type="button" onclick="event.stopPropagation();openJoinPopup()">Join Now →</button>
+        </div>
+      </div></div></div>
+
+      <!-- 5 GROUP TRAINING -->
+      <div class="col-md-6 col-lg-4"><div class="flip-box"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=800&q=80" alt="Group Fitness Classes">
+          <div class="front-content"><span class="front-tag">05 • TOGETHER</span><h3>Group Fitness<br>Classes</h3><p>Train with friends, never get bored.</p><div class="hover-hint">TAP CARD TO SEE DETAILS ↓</div></div>
+        </div>
+        <div class="flip-back">
+          <div class="big-icon">👯</div><h4>Group Fitness Classes</h4>
+          <p>High-energy group workouts with music & motivation. Fun + fitness together, perfect for consistency.</p>
+          <div class="price">★ MOST FUN ★</div>
+          <button class="back-btn" type="button" onclick="event.stopPropagation();openJoinPopup()">Join Now →</button>
+        </div>
+      </div></div></div>
+
+      <!-- 6 NUTRITION -->
+      <div class="col-md-6 col-lg-4"><div class="flip-box"><div class="flip-inner">
+        <div class="flip-front">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&q=80" alt="Nutrition Guidance">
+          <div class="front-content"><span class="front-tag">06 • DIET</span><h3>Nutrition<br>Guidance</h3><p>70% result comes from your kitchen.</p><div class="hover-hint">TAP CARD TO SEE DETAILS ↓</div></div>
+        </div>
+        <div class="flip-back">
+          <div class="big-icon">🥗</div><h4>Nutrition Guidance</h4>
+          <p>Simple, tasty Indian diet plan for fat loss, muscle gain or maintenance. No boring diet!</p>
+          <div class="price">★ DIET MADE EASY ★</div>
+          <button class="back-btn" type="button" onclick="event.stopPropagation();openJoinPopup()">Join Now →</button>
+        </div>
+      </div></div></div>
+
+    </div>
+  </div>
+</section>
+
+<footer style="background:#0d0d0d;padding:60px 5% 30px;border-top:1px solid #222">
+  <div class="container"><div class="row g-4">
+    <div class="col-md-4"><h3 style="font-weight:900">GYM<span class="text-orange">X</span></h3><p class="opacity-75 mt-2" style="font-size:14px">Where strength meets discipline.</p></div>
+    <div class="col-md-4"><h5 class="text-orange mb-3">Quick Links</h5><div class="d-flex flex-column"><a class="footer-link" href="index.html">Home</a><a class="footer-link" href="about.html">About Us</a><a class="footer-link" href="service.html">Our Services</a><a class="footer-link" href="membership.html">Membership</a><a class="footer-link" href="contact.html">Contact Us</a></div></div>
+    <div class="col-md-4"><h5 class="text-orange mb-3">Contact</h5><p class="opacity-75" style="font-size:14px">📞 +91 99999 99999<br>📧 info@gymx.com</p><button class="btn-orange mt-2" type="button" onclick="openJoinPopup()">Join Now</button></div>
+  </div><hr style="border-color:#222"><p class="text-center opacity-50" style="font-size:13px">© 2026 GYMX. All Rights Reserved. Designed by Sneha Pandey</p></div>
+</footer>
+
+<div class="popup" id="joinPopup"><div class="box"><span style="float:right;cursor:pointer;font-size:22px" onclick="closeJoinPopup()">✕</span><h3 class="text-orange">Join GYMX</h3><a class="join-option whatsapp" href="https://wa.me/919999999999?text=Hi%20GYMX,%20I%20want%20to%20Join!" target="_blank"><span><b>💬 Chat on WhatsApp</b></span></a><a class="join-option call" href="tel:+919999999999"><span><b>📞 Call Us Now</b></span></a></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function openJoinPopup(){document.getElementById('joinPopup').classList.add('show')}
+function closeJoinPopup(){document.getElementById('joinPopup').classList.remove('show')}
+document.getElementById('joinPopup').addEventListener('click', function(e){ if(e.target === this) closeJoinPopup(); });
+document.querySelectorAll('.flip-box').forEach(box=>{
+  box.addEventListener('click', function(){ this.classList.toggle('flipped'); });
+});
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'), i*120); obs.unobserve(e.target); }
+  });
+},{threshold:.15});
+document.querySelectorAll('.flip-box').forEach(c=>obs.observe(c));
+</script>
+</body>
+</html>
