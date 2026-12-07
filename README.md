@@ -1,7 +1,7 @@
 # 💪 GYMX — Gym & Fitness Website
 
 A complete website for a gym brand, built to help a fitness business get more members online.
-**🔗 Live Demo:** https://[YOUR-USERNAME].github.io/gymx/
+**🔗 Live Demo: https://pandeysneha.github.io/GYMXwebsite/
 
 ### About This Website
 GYMX is a website for a gym where users can explore services, compare membership plans, and book a free trial.
