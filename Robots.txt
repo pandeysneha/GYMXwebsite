@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pandeysneha.github.io/GYMXwebsite/sitemap.xml
